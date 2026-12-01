@@ -1,0 +1,19 @@
+# Dependências e caches locais
+node_modules/
+.sites-checkout/
+.sites-runtime/
+.sites-state/
+.cache/
+
+# Credenciais e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Arquivos do sistema e resultados temporários
+.DS_Store
+Thumbs.db
+*.log
+coverage/

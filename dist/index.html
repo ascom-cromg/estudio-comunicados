@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a50916">
+  <meta name="description" content="Crie comunicados oficiais do CRO-MG com a identidade institucional. Edite, visualize e baixe sua arte em alta resolução.">
+  <title>Estúdio de Comunicados • CRO-MG</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true"><defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v6h5M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M10 4v16"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h9v12H3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM7 3v6h9V3M7 21v-8h10v8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 16h.01"/></symbol>
+  </defs></svg>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Estúdio de Comunicados CRO-MG"><span class="brand-mark">C<span>MG</span></span><span class="brand-name">CRO-MG <span>ESTÚDIO DE COMUNICADOS</span></span></a>
+    <div class="top-actions"><span class="private-badge"><span></span> Seu espaço de criação</span><button class="button subtle" id="drafts-open" aria-label="Meus rascunhos"><svg><use href="#i-folder"/></svg><span>Meus rascunhos</span></button><button class="icon-button" id="help-open" aria-label="Como usar o gerador"><svg><use href="#i-help"/></svg></button></div>
+  </header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">COMUNICAÇÃO INSTITUCIONAL</p><h1>Uma mensagem. A nossa identidade.</h1><p>Transforme informações em comunicados prontos para publicar.</p></div><button class="button primary export-button" id="export-top" disabled><svg><use href="#i-download"/></svg>Baixar PNG</button></div>
+    <nav class="mobile-tabs" aria-label="Etapa do gerador"><button class="active" id="show-editor"><svg><use href="#i-file"/></svg>Editar comunicado</button><button id="show-preview"><svg><use href="#i-eye"/></svg>Visualizar arte</button></nav>
+    <div class="workspace">
+      <section class="editor-card" aria-label="Editor de comunicado">
+        <div class="editor-tabs" role="tablist" aria-label="Configurações"><button role="tab" id="content-tab" aria-selected="true" aria-controls="content-panel" class="active">Conteúdo</button><button role="tab" id="style-tab" aria-selected="false" aria-controls="style-panel">Ajustes da arte</button></div>
+        <div id="content-panel" role="tabpanel" aria-labelledby="content-tab">
+          <div class="field-section"><div class="section-label"><span>01</span><h2>O que você vai comunicar?</h2></div>
+            <div class="model-options" role="group" aria-label="Tipo de comunicado"><button class="model active" data-mode="text" aria-pressed="true"><span class="model-icon"><svg><use href="#i-file"/></svg></span><strong>Comunicado</strong><small>Título e mensagem</small><span class="model-check"><svg><use href="#i-check"/></svg></span></button><button class="model" data-mode="table" aria-pressed="false"><span class="model-icon"><svg><use href="#i-grid"/></svg></span><strong>Funcionamento</strong><small>Datas e delegacias</small><span class="model-check"><svg><use href="#i-check"/></svg></span></button></div>
+          </div>
+          <div class="field-section content-section"><div class="section-label"><span>02</span><h2>Escreva a sua mensagem</h2><button class="text-button" id="load-example">Usar exemplo</button></div>
+            <label for="theme">Assunto <span class="optional">opcional</span></label><input id="theme" maxlength="54" placeholder="Ex.: atendimento, fiscalização, orientações">
+            <div id="text-fields"><div class="label-row"><label for="title">Título em destaque</label><span class="count" id="title-count">0/220</span></div><textarea id="title" rows="3" maxlength="220" placeholder="Qual é a informação principal?"></textarea><div class="label-row"><label for="body">Mensagem</label><span class="count" id="body-count">0/1200</span></div><textarea id="body" rows="5" maxlength="1200" placeholder="Escreva o comunicado aqui. Use uma linha em branco para separar os parágrafos."></textarea><p class="field-hint">O tamanho do texto se adapta ao espaço da arte.</p></div>
+            <div id="table-fields" hidden><label for="hours-template">Modelo de Funcionamento</label><select id="hours-template"><option value="dates">Horário de funcionamento · por datas</option><option value="routine">Comunicado oficial · por delegacia</option></select><p class="field-hint">Por datas para alterações pontuais. Por delegacia para faixas de atendimento, intervalos e almoço.</p><label for="intro">Motivo ou texto de abertura <span class="optional">opcional</span></label><textarea id="intro" maxlength="450" rows="3" placeholder="Ex.: Em razão da capacitação da equipe, o atendimento terá alterações."></textarea>
+              <div id="dated-fields"><label for="hours-view">Organização das informações na arte</label><select id="hours-view" aria-describedby="hours-view-hint"><option value="auto">Faixas por data · automática</option><option value="table">Tabela completa</option></select><p id="hours-view-hint" class="field-hint" role="status" aria-live="polite">Datas em destaque, situações em faixas e delegacias agrupadas por atendimento.</p></div>
+              <details class="delegacia-picker" id="delegacia-picker"><summary><span>Selecionar delegacias</span><span id="delegacia-count" class="selection-count"></span></summary><div class="delegacia-options"><label class="delegacia-option select-all"><input type="checkbox" id="select-all-delegacias"><span>Selecionar todas <small>Inclui Sede (BH)</small></span></label><div id="delegacia-list" role="group" aria-label="Delegacias do comunicado"></div></div></details>
+              <div id="routine-fields" hidden><label for="routine-period">Período ou dias de funcionamento <span class="optional">opcional</span></label><input id="routine-period" maxlength="70" placeholder="Ex.: Segunda a sexta-feira ou 15 de dezembro"><label for="routine-target">Editar horários da delegacia</label><select id="routine-target"></select><p class="field-hint">Cadastre os horários abaixo. Você pode copiar o padrão para as selecionadas e depois ajustar cada exceção.</p><div id="routine-editor"></div><button class="button dashed" type="button" id="routine-add">+ Adicionar faixa de horário</button><button class="button secondary routine-copy" type="button" id="routine-copy">Copiar horários para todas as selecionadas</button><p id="routine-result" class="field-hint" role="status"></p><p class="field-hint">Delegacias com os mesmos horários aparecem juntas. Nomes ficam no branco; aberto em verde e fechado em vermelho.</p></div>
+              <div id="dated-editor"><details class="quick-fill" open><summary>Preencher vários atendimentos</summary><div class="quick-fill-body"><p class="field-hint">Defina um padrão para todas as delegacias selecionadas ou escolha uma data ou delegacia. Depois, ajuste as exceções na tabela.</p><label for="fill-scope">Aplicar em</label><select id="fill-scope"><option value="all">Toda a tabela</option><option value="date">Uma data · todas as delegacias</option><option value="row">Uma delegacia · todas as datas</option></select><label for="fill-target" id="fill-target-label" hidden>Escolha</label><select id="fill-target" hidden></select><label>Funcionamento</label><div id="fill-attendance"></div><button class="button secondary" id="apply-attendance" type="button">Aplicar à tabela</button><p id="fill-result" class="field-hint" role="status" aria-live="polite"></p></div></details>
+              <div class="table-heading"><label>Datas e delegacias</label><div><button class="text-button" id="remove-column" aria-label="Remover última data">− data</button><button class="text-button" id="add-column">+ data</button></div></div><p class="field-hint">Escolha as datas no calendário e o funcionamento nas listas. Use “Personalizado” para escrever outra informação.</p><div class="table-editor-wrap" id="table-editor-wrap"></div><p id="table-tip" class="field-hint"></p></div></div>
+            <label for="note">Observação final <span class="optional">opcional</span></label><textarea id="note" rows="2" maxlength="160" placeholder="Uma orientação ou informação complementar."></textarea>
+          </div>
+        </div>
+        <div id="style-panel" role="tabpanel" aria-labelledby="style-tab" hidden>
+          <div class="field-section"><div class="section-label"><span>01</span><h2>Ajuste a composição</h2></div><p class="muted">Cada modelo tem sua própria composição. Cores e assinatura institucional do CRO-MG acompanham todas as artes.</p>
+            <label for="alignment">Alinhamento da mensagem</label><select id="alignment"><option value="center">Centralizado</option><option value="left">À esquerda</option></select>
+            <div class="label-row"><label for="text-scale">Tamanho do texto</label><output id="scale-value">100%</output></div><input type="range" id="text-scale" min="80" max="120" step="5" value="100"><div class="range-labels"><span>Mais compacto</span><span>Maior destaque</span></div>
+            <label for="position">Posição na área branca</label><select id="position"><option value="center">Centralizada</option><option value="top">Mais próxima do topo</option></select>
+            <label for="quality">Resolução do PNG</label><select id="quality"><option value="1">Padrão · 1080 px de largura</option><option value="2">Alta · 2160 px de largura</option></select>
+            <div class="identity-note"><svg><use href="#i-check"/></svg><div><strong>Identidade preservada</strong><p>Cores institucionais, logotipo e brasão permanecem na arte final.</p></div></div>
+          </div>
+        </div>
+        <div class="editor-footer"><button class="button secondary" id="save-draft"><svg><use href="#i-save"/></svg>Salvar rascunho</button><span id="save-state"><span class="status-dot"></span>Salvo neste navegador</span></div>
+      </section>
+      <section class="preview-panel" aria-label="Prévia da arte">
+        <div class="preview-toolbar"><span class="preview-label"><span class="live-dot"></span>PRÉVIA EM TEMPO REAL</span><div class="format-switch" role="group" aria-label="Formato da arte"><button data-format="feed" class="active" aria-pressed="true"><span class="format-icon feed"></span>Feed <small>4:5</small></button><button data-format="story" aria-pressed="false"><span class="format-icon story"></span>Story <small>9:16</small></button></div></div>
+        <div class="artboard-stage"><div class="canvas-wrap"><canvas id="artboard" width="1080" height="1350" aria-label="Prévia do comunicado oficial CRO-MG"></canvas><div id="loading" class="canvas-loading">Preparando seu estúdio…</div></div></div>
+        <div class="preview-bottom"><span id="dimensions">1080 × 1350 px</span><span>PNG <span class="separator-dot">·</span> Pronto para redes sociais</span></div>
+        <div id="layout-status" class="layout-status" role="status"><svg><use href="#i-check"/></svg><span>Seu conteúdo está dentro da área segura.</span></div>
+        <p class="review-note">Revise o texto e as informações antes de publicar.</p>
+        <button class="button primary mobile-export export-button" id="export-mobile" disabled><svg><use href="#i-download"/></svg>Baixar comunicado em PNG</button>
+      </section>
+    </div>
+    <footer class="page-footer"><span>CRO-MG <span>·</span> Estúdio de Comunicados</span><span>Do primeiro rascunho à mensagem oficial.</span></footer>
+  </main>
+  <dialog id="drafts-dialog"><div class="dialog-heading"><div><p class="eyebrow">SEU ACERVO</p><h2>Meus rascunhos</h2></div><button class="icon-button dialog-close" aria-label="Fechar rascunhos"><svg><use href="#i-close"/></svg></button></div><p class="muted">Guardados somente neste navegador. Exporte o projeto para levar a outro dispositivo.</p><div id="draft-list"></div><div class="dialog-actions"><button class="button secondary" id="project-export">Exportar projeto</button><button class="button secondary" id="project-import">Importar projeto</button></div><input type="file" id="project-file" accept=".json,application/json" hidden></dialog>
+  <dialog id="help-dialog"><div class="dialog-heading"><div><p class="eyebrow">SIMPLES, DO INÍCIO AO FIM</p><h2>Seu comunicado em 3 passos</h2></div><button class="icon-button dialog-close" aria-label="Fechar ajuda"><svg><use href="#i-close"/></svg></button></div><ol class="help-steps"><li><strong>Escolha o tipo</strong><p>Use Comunicado para texto ou Funcionamento para datas e horários. Em Funcionamento, escolha o modelo por datas ou “Comunicado oficial · por delegacia”, com faixas verdes e vermelhas. Marque as delegacias desejadas ou use “Selecionar todas”, incluindo Sede (BH).</p></li><li><strong>Escreva e visualize</strong><p>Preencha os campos e escolha Feed ou Story. No modelo por delegacia, cadastre início, fim e situação de cada faixa; use o botão de copiar para aplicar o mesmo horário às selecionadas. Ajuste o texto se a prévia indicar falta de espaço.</p></li><li><strong>Revise e baixe</strong><p>Baixe o PNG em 1080 ou 2160 px de largura. O arquivo contém apenas a arte, sem os controles da página.</p></li></ol><div class="identity-note"><svg><use href="#i-save"/></svg><div><strong>Seus textos ficam com você</strong><p>O rascunho atual é salvo automaticamente neste navegador. Em “Meus rascunhos”, você também pode exportar um projeto editável.</p></div></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
